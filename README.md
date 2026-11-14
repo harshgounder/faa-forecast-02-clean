@@ -3,6 +3,10 @@
 This Python 3.13 entry forecasts five quantiles for each market and each
 of the next 240 minutes. It uses the standard library and runs offline.
 
+Each fit uses at most the latest 120 price observations, including the
+checkpoint price. Leads with no complete historical move use the
+last-price-centered distribution and recent down/up scales.
+
 The last observed price anchors the forecast. Historical price changes are
 sampled at 11 lead times, with greater weight given to recent pairs and to
 pairs whose starting price had a similar run of unchanged minutes. The grid

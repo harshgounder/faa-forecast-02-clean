@@ -10,6 +10,7 @@ LEVELS = (0.05, 0.25, 0.50, 0.75, 0.95)
 ANCHORS = (1, 2, 5, 10, 20, 40, 60, 90, 120, 180, 240)
 NORMAL_SCORES = (-1.645, -0.674, 0.0, 0.674, 1.645)
 MINUTES_PER_SCALE_BLOCK = 15
+LOOKBACK_OBSERVATIONS = 120
 
 
 def persistence(prices, horizon):
@@ -108,6 +109,7 @@ def anchor_forecast(prices, ages, historical, recent, lead):
 
 def forecast(prices, horizon):
     """Interpolate historical lead-time distributions on the minute grid."""
+    prices = prices[-LOOKBACK_OBSERVATIONS:]
     ages = last_change_ages(prices)
     historical, recent = side_scales(prices)
     anchors = [lead for lead in ANCHORS if lead < horizon] + [horizon]
